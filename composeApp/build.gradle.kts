@@ -1,12 +1,14 @@
+import com.android.build.api.dsl.ApplicationExtension
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 apply(plugin = "org.jetbrains.kotlin.multiplatform")
 apply(plugin = "com.android.application")
 apply(plugin = "org.jetbrains.compose")
 apply(plugin = "org.jetbrains.kotlin.plugin.compose")
 
-kotlin {
+extensions.configure<KotlinMultiplatformExtension> {
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
@@ -19,10 +21,10 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
+            implementation("org.jetbrains.compose.runtime:runtime:1.7.3")
+            implementation("org.jetbrains.compose.foundation:foundation:1.7.3")
+            implementation("org.jetbrains.compose.material3:material3:1.7.3")
+            implementation("org.jetbrains.compose.ui:ui:1.7.3")
             implementation(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
@@ -34,7 +36,7 @@ kotlin {
     }
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = "com.shortdrama.app"
     compileSdk = 34
     defaultConfig {

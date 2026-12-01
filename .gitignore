@@ -11,3 +11,5 @@ xcuserdata/
 keystore.properties
 
 local-repo/
+
+*.apk
